@@ -1,0 +1,9 @@
+{
+  "id": "excel",
+  "version": "1.0",
+  "kind": "reader",
+  "entry": "run.py",
+  "suffixes": [
+    ".xlsx"
+  ]
+}

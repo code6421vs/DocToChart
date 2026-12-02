@@ -1,0 +1,8 @@
+{
+  "id": "https",
+  "version": "1.0",
+  "kind": "reader",
+  "input": "url",
+  "entry": "run.py",
+  "suffixes": []
+}

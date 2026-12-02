@@ -1,0 +1,11 @@
+backend/.venv/
+backend/jobs/
+**/__pycache__/
+frontend/bin/
+frontend/obj/
+/.dotnet/
+/backend/.env
+/bin
+/debug
+/obj
+/__pycache__

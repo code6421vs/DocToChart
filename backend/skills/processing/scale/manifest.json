@@ -1,0 +1,30 @@
+{
+  "id": "scale",
+  "version": "1.0",
+  "kind": "script",
+  "entry": "run.py",
+  "parameters": {
+    "column": "string",
+    "factor": "number"
+  },
+  "parameter_controls": {
+    "column": {
+      "label": "欄位",
+      "source": "numeric_columns"
+    },
+    "factor": {
+      "label": "倍率",
+      "options": [
+        "0.001",
+        "0.01",
+        "0.1",
+        "1",
+        "10",
+        "100",
+        "1000"
+      ],
+      "editable": true,
+      "default": "1"
+    }
+  }
+}

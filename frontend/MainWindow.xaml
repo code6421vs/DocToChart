@@ -1,0 +1,44 @@
+<Window x:Class="DocumentCharts.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="文件圖表工作台" Width="1100" Height="780" MinWidth="780" MinHeight="600" Background="#F3F5F8" AllowDrop="True" Drop="OnDrop">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Text="文件圖表工作台" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,14"/>
+      <WrapPanel>
+        <Button Content="匯入文件" Click="OpenFile" Padding="12,6"/>
+        <Button Content="匯入資料庫" Click="OpenDatabase" Padding="12,6" Margin="8,0,0,0"/>
+        <Button Content="匯入網址" Click="OpenNetwork" Padding="12,6" Margin="8,0,0,0"/>
+        <Button Content="重新載入套件" Click="Refresh" Margin="8,0" Padding="12,6"/>
+        <Button x:Name="ConfirmButton" Content="確認候選表格" Click="ConfirmExtraction" IsEnabled="False" Margin="0,0,8,0" Padding="12,6"/>
+        <Button Content="產生分析目標" Click="Analyze" Padding="12,6"/>
+        <Button Content="匯出 PNG" Click="ExportPng" Margin="8,0" Padding="12,6"/>
+        <Button Content="匯出 CSV" Click="ExportCsv" Padding="12,6"/>
+      </WrapPanel>
+      <TextBlock x:Name="Status" Margin="0,10" TextWrapping="Wrap" Text="匯入或拖放一份文件。"/>
+      <WrapPanel Margin="0,0,0,8">
+        <TextBlock Text="後處理腳本" VerticalAlignment="Center"/>
+        <ComboBox x:Name="Scripts" Width="130" Margin="8,0" SelectionChanged="ScriptChanged"/>
+        <StackPanel x:Name="Parameters" Orientation="Horizontal"/>
+        <Button Content="執行腳本" Click="Transform" Padding="12,4"/>
+      </WrapPanel>
+      <WrapPanel Margin="0,0,0,12">
+        <TextBlock Text="分析目標" VerticalAlignment="Center"/>
+        <ComboBox x:Name="Goals" Width="330" Margin="8,0" SelectionChanged="GoalChanged"/>
+        <TextBlock Text="圖表樣式" VerticalAlignment="Center"/>
+        <ComboBox x:Name="Styles" Width="115" Margin="8,0" SelectionChanged="StyleChanged"/>
+      </WrapPanel>
+    </StackPanel>
+    <TabControl x:Name="Tabs">
+      <TabItem Header="資料預覽">
+        <DockPanel Margin="12">
+          <ComboBox x:Name="Tables" DockPanel.Dock="Top" SelectionChanged="TableChanged" Margin="0,0,0,8"/>
+          <TextBox x:Name="Notes" DockPanel.Dock="Bottom" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="110"/>
+          <DataGrid x:Name="Preview" IsReadOnly="True" AutoGenerateColumns="True" CanUserAddRows="False"/>
+        </DockPanel>
+      </TabItem>
+      <TabItem Header="圖表">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+          <Canvas x:Name="Plot" Width="900" Height="440" Background="White"/>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

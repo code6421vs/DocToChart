@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+google-adk
+pdfplumber
+python-docx
+openpyxl
+python-dotenv
